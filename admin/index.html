@@ -96,6 +96,18 @@
       .login-container { padding: 25px 20px; margin: 15px; }
       .login-logo { font-size: 1.6rem; }
     }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #0D1B2A; }
+      .login-container { background: #152238; box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+      .login-logo { color: #E2E8F0; }
+      .login-sub { color: #94A3B8; }
+      .form-group label { color: #E2E8F0; }
+      .form-group input { background: #1A2638; border-color: #2A3A4F; color: #E2E8F0; }
+      .form-group input:focus { border-color: #5AC8FF; }
+      .btn { background: #0D1B2A; color: #fff; }
+      .login-footer { color: #94A3B8; }
+    }
   </style>
 </head>
 <body>

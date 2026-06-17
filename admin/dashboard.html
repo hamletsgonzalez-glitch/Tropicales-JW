@@ -188,6 +188,25 @@
       .orders-table th, .orders-table td { padding: 8px 5px; white-space: nowrap; }
       .btn-sm { padding: 4px 8px; font-size: 0.75rem; }
     }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #0D1B2A; }
+      .admin-header { background: #071018; }
+      .tab { background: #152238; color: #94A3B8; box-shadow: none; }
+      .tab:hover { background: #1F2D40; }
+      .tab.active { background: #0D1B2A; color: #fff; }
+      .card { background: #152238; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+      .card h2 { color: #E2E8F0; }
+      .empty { color: #94A3B8; }
+      .empty i { color: #2A3A4F; }
+      .orders-table th { color: #94A3B8; border-bottom-color: #253545; }
+      .orders-table td { color: #E2E8F0; border-bottom-color: #1A2638; }
+      .orders-table tr:hover td { background: #1A2638; }
+      .form-grid label { color: #E2E8F0; }
+      .form-grid input, .form-grid select { background: #1A2638; border-color: #2A3A4F; color: #E2E8F0; }
+      .form-grid input:focus, .form-grid select:focus { border-color: #5AC8FF; box-shadow: 0 0 0 3px rgba(1,153,228,0.2); }
+      .contador { color: #94A3B8; }
+    }
   </style>
 </head>
 <body>
