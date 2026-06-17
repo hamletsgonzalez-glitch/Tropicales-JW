@@ -109,6 +109,16 @@
       .btn { background: #0D1B2A; color: #fff; }
       .login-footer { color: #94A3B8; }
     }
+
+    html.dark body { background: #0D1B2A; }
+    html.dark .login-container { background: #152238; box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+    html.dark .login-logo { color: #E2E8F0; }
+    html.dark .login-sub { color: #94A3B8; }
+    html.dark .form-group label { color: #E2E8F0; }
+    html.dark .form-group input { background: #1A2638; border-color: #2A3A4F; color: #E2E8F0; }
+    html.dark .form-group input:focus { border-color: #5AC8FF; }
+    html.dark .btn { background: #0D1B2A; color: #fff; }
+    html.dark .login-footer { color: #94A3B8; }
   </style>
 </head>
 <body>
@@ -135,6 +145,7 @@
     <p class="login-footer">Solo personal autorizado</p>
   </div>
 
+  <script src="../js/theme.js"></script>
   <script>
     const USERS = ['Hamlet'];
     const PASSWORD = '12345678';

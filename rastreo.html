@@ -156,12 +156,37 @@
     .map-container { border-top-color: #253545; }
     .not-found p strong { color: #E2E8F0; }
   }
+
+  html.dark body { background: #0D1B2A; }
+  html.dark .header { background: #152238; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+  html.dark .header a { color: #94A3B8; }
+  html.dark .search-card { background: #152238; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+  html.dark .search-card h2 { color: #E2E8F0; }
+  html.dark .search-card p { color: #94A3B8; }
+  html.dark .search-box input { background: #1A2638; border-color: #2A3A4F; color: #E2E8F0; }
+  html.dark .search-box input:focus { border-color: #5AC8FF; box-shadow: 0 0 0 3px rgba(1,153,228,0.2); }
+  html.dark .search-box button { background: #0D1B2A; }
+  html.dark .result-card { background: #152238; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+  html.dark .result-header { border-bottom-color: #253545; }
+  html.dark .result-header h3 { color: #94A3B8; }
+  html.dark .result-header .tracking-num { color: #E2E8F0; }
+  html.dark .info-item .value { color: #E2E8F0; }
+  html.dark .not-found i { color: #2A3A4F; }
+  html.dark .not-found p { color: #94A3B8; }
+  html.dark .loading-route { background: #1A2638; color: #94A3B8; }
+  html.dark .map-container { border-top-color: #253545; }
+  html.dark .not-found p strong { color: #E2E8F0; }
 </style>
 </head>
 <body>
   <header class="header">
     <h1><i class="fas fa-map-marked-alt" style="color:#0199E4;font-size:1.1rem"></i> <span>SCORP</span> Rastreo</h1>
-    <a href="index.html"><i class="fas fa-arrow-left"></i> Inicio</a>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()" aria-label="Modo oscuro">
+        <i class="fas fa-moon"></i>
+      </button>
+      <a href="index.html"><i class="fas fa-arrow-left"></i> Inicio</a>
+    </div>
   </header>
 
   <div class="container">
@@ -232,6 +257,7 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/theme.js"></script>
   <script src="js/tracking.js"></script>
   <script>
     let map = null;

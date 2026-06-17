@@ -1,0 +1,44 @@
+(function() {
+  function isMobile() {
+    return /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && window.innerWidth < 1024);
+  }
+
+  function applyTheme() {
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (isMobile()) {
+      document.documentElement.classList.toggle('dark', prefersDark);
+    } else {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+    updateIcon();
+  }
+
+  window.toggleDarkMode = function() {
+    var isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    }
+    updateIcon();
+  };
+
+  function updateIcon() {
+    var btn = document.getElementById('darkToggle');
+    if (!btn) return;
+    var isDark = document.documentElement.classList.contains('dark');
+    btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    btn.setAttribute('aria-label', isDark ? 'Modo claro' : 'Modo oscuro');
+  }
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+  applyTheme();
+})();
