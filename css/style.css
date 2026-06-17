@@ -1123,4 +1123,25 @@ body {
   .form-group textarea:focus {
     box-shadow: 0 0 0 3px rgba(1,153,228,0.25), 0 4px 12px rgba(0,0,0,0.2);
   }
+
+  .hero-content,
+  .hero-content h1,
+  .hero-content p,
+  .page-hero,
+  .page-hero h1,
+  .page-hero p {
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+
+  .btn-secondary {
+    border-color: #fff;
+    color: #fff;
+  }
+
+  .btn-secondary:hover {
+    background: #fff;
+    color: var(--primary);
+    border-color: #fff;
+  }
 }
