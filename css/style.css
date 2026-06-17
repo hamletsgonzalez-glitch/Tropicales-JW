@@ -1094,13 +1094,13 @@ html.dark {
   --primary: #0D1B2A;
   --primary-dark: #071018;
   --accent: #5AC8FF;
-  --accent-dark: #33B5FF;
+  --accent-dark: #4DC3FF;
   --secondary: #4AEAA5;
   --secondary-light: #2EE09A;
   --light: #0D1B2A;
   --dark: #071018;
-  --text: #E2E8F0;
-  --text-light: #94A3B8;
+  --text: #F1F5F9;
+  --text-light: #CBD5E1;
   --surface: #152238;
   --shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
@@ -1168,4 +1168,20 @@ html.dark .btn-secondary:hover {
   background: #fff;
   color: var(--primary);
   border-color: #fff;
+}
+
+html.dark .footer-brand p,
+html.dark .footer-links a,
+html.dark .footer-contact p {
+  color: #CBD5E1;
+}
+
+html.dark .footer-bottom {
+  color: #94A3B8;
+}
+
+html.dark .stat i,
+html.dark .service-features i,
+html.dark .service-card i {
+  color: var(--accent);
 }
