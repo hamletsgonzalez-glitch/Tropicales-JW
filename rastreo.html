@@ -29,6 +29,7 @@
       display: flex; align-items: center; gap: 4px; padding: 8px 0; min-height: 44px;
     }
     .header a i { font-size: 0.9rem; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
     .container { max-width: 900px; margin: 0 auto; padding: 16px; flex: 1; width: 100%; }
     .search-card {
       background: #fff; border-radius: 16px; padding: 24px 20px;
@@ -41,7 +42,7 @@
       flex: 1; padding: 0 16px; border: 2px solid #e0e0e0; border-radius: 12px;
       font-size: 1.15rem; outline: none; transition: 0.25s; text-transform: uppercase;
       text-align: center; letter-spacing: 4px; font-weight: 700; height: 52px;
-      -webkit-appearance: none; appearance: none;
+      -webkit-appearance: none; appearance: none; background: #fff;
     }
     .search-box input:focus { border-color: #0199E4; box-shadow: 0 0 0 3px rgba(1,153,228,0.15); }
     .search-box button {
@@ -181,7 +182,7 @@
 <body>
   <header class="header">
     <h1><i class="fas fa-map-marked-alt" style="color:#0199E4;font-size:1.1rem"></i> <span>SCORP</span> Rastreo</h1>
-    <div style="display:flex;align-items:center;gap:10px">
+    <div class="header-right">
       <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()" aria-label="Modo oscuro">
         <i class="fas fa-moon"></i>
       </button>

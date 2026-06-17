@@ -92,6 +92,7 @@ body {
   color: var(--text);
   line-height: 1.6;
   -webkit-tap-highlight-color: transparent;
+  background: var(--surface);
 }
 
 .container {
