@@ -440,7 +440,7 @@ body {
   margin-bottom: 10px;
 }
 
-.footer-logo { height: 50px; width: auto; margin-bottom: 10px; }
+.footer-logo { height: 50px; width: auto; margin-bottom: 10px; filter: brightness(0) invert(1); opacity: 0.9; }
 
 .footer-brand h3 {
   font-size: 1.3rem;

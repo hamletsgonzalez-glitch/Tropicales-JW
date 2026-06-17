@@ -194,6 +194,12 @@
       <i class="fas fa-search-minus"></i>
       <p>No encontramos un pedido con ese número</p>
     </div>
+
+    <div class="not-found" id="notConfirmed">
+      <i class="fas fa-clock" style="color:#0199E4"></i>
+      <p style="color:#333;max-width:320px;margin:0 auto"><strong>Pedido pendiente de confirmación</strong></p>
+      <p style="color:#888;font-size:0.85rem;margin-top:8px;max-width:320px;margin:8px auto 0">Recibirás un correo de confirmación cuando tu pedido sea procesado.</p>
+    </div>
   </div>
 
   <footer class="footer">
@@ -212,6 +218,7 @@
       document.getElementById('errorMsg').classList.remove('show');
       document.getElementById('resultCard').classList.remove('show');
       document.getElementById('notFound').classList.remove('show');
+      document.getElementById('notConfirmed').classList.remove('show');
       document.getElementById('loadingRoute').classList.remove('show');
       document.getElementById('tiempoBox').classList.remove('show');
 
@@ -228,6 +235,11 @@
         return;
       }
       if (!pedido.origen) pedido.origen = 'La Habana';
+
+      if (pedido.estado === 'Pendiente') {
+        document.getElementById('notConfirmed').classList.add('show');
+        return;
+      }
 
       document.getElementById('displayTracking').textContent = pedido.tracking;
       document.getElementById('displayEstado').textContent = pedido.estado || 'Pendiente';
