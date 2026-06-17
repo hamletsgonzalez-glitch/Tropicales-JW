@@ -61,7 +61,7 @@
   </header>
 
   <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1600&q=80">
+    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1600&q=80">
       <source src="img/truck-hero.mp4" type="video/mp4">
     </video>
     <div class="hero-overlay"></div>
@@ -168,8 +168,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="img/logo.png" alt="SCORP SRL - Transporte de carga en Cuba" class="footer-logo">
-          <h3>SCORP</h3>
+          <h3 class="footer-logo-text">SCORP</h3>
           <p>Tu carga, nuestra responsabilidad.</p>
         </div>
         <div class="footer-links">
@@ -205,5 +204,11 @@
 
   <script src="js/theme.js"></script>
   <script src="js/script.js"></script>
+  <script>
+    var heroVideo = document.querySelector('.hero-video');
+    if (heroVideo) {
+      heroVideo.play().catch(function(){});
+    }
+  </script>
 </body>
 </html>
