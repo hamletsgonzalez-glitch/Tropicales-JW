@@ -33,8 +33,8 @@ function generarTracking() {
   let num;
   do {
     num = Math.floor(Math.random() * 900) + 100;
-  } while (usados.has('TROPJW-' + num));
-  return 'TROPJW-' + num;
+  } while (usados.has('SCORP-' + num));
+  return 'SCORP-' + num;
 }
 
 function getCoords(provincia) {
