@@ -83,12 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ===== Header scroll effect =====
   const header = document.querySelector('.header');
   if (header) {
-    window.addEventListener('scroll', () => {
-      const scrolled = window.scrollY > 50;
-      header.style.boxShadow = scrolled
-        ? '0 4px 20px rgba(0,0,0,0.15)'
-        : '0 4px 20px rgba(0,0,0,0.1)';
-      header.style.background = scrolled ? 'rgba(255,255,255,0.98)' : 'var(--white)';
+    window.addEventListener('scroll', function() {
+      header.classList.toggle('scrolled', window.scrollY > 50);
     });
   }
 
@@ -97,10 +93,18 @@ document.addEventListener('DOMContentLoaded', () => {
   ['destino'].forEach(id => {
     const sel = document.getElementById(id);
     if (sel) {
+      const customOpts = sel.closest('.custom-select')?.querySelector('.custom-select-options');
       provincias.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p; opt.textContent = p;
         sel.appendChild(opt);
+        if (customOpts) {
+          const div = document.createElement('div');
+          div.className = 'custom-select-option';
+          div.dataset.value = p;
+          div.textContent = p;
+          customOpts.appendChild(div);
+        }
       });
     }
   });
