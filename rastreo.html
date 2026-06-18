@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="color-scheme" content="light dark">
-  <title>Rastrear Pedido | SCORP SRL - Transporte de Carga en Cuba</title>
-  <meta name="description" content="Rastrea tu pedido de transporte con SCORP SRL. Ingresa tu número de seguimiento y conoce el estado de tu carga.">
-  <meta name="keywords" content="rastrear pedido Cuba, seguimiento carga, tracking SCORP, estado envío Cuba">
-  <meta property="og:title" content="Rastrear Pedido | SCORP SRL - Transporte de Carga en Cuba">
-  <meta property="og:description" content="Rastrea tu pedido de transporte con SCORP SRL. Ingresa tu número de seguimiento y conoce el estado de tu carga.">
+  <title>Rastrear Pedido | Tropicales JW - Transporte de Carga en Cuba</title>
+  <meta name="description" content="Rastrea tu pedido de transporte con Tropicales JW. Ingresa tu número de seguimiento y conoce el estado de tu carga.">
+  <meta name="keywords" content="rastrear pedido Cuba, seguimiento carga, tracking Tropicales JW, estado envío Cuba">
+  <meta property="og:title" content="Rastrear Pedido | Tropicales JW - Transporte de Carga en Cuba">
+  <meta property="og:description" content="Rastrea tu pedido de transporte con Tropicales JW. Ingresa tu número de seguimiento y conoce el estado de tu carga.">
   <meta property="og:url" content="https://hamletsgonzalez-glitch.github.io/pagina-transporte-scorp/rastreo.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://hamletsgonzalez-glitch.github.io/pagina-transporte-scorp/img/logo.png">
-  <meta property="og:site_name" content="SCORP SRL">
+  <meta property="og:site_name" content="Tropicales JW">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://hamletsgonzalez-glitch.github.io/pagina-transporte-scorp/rastreo.html">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -202,7 +202,7 @@
 </head>
 <body>
   <header class="header">
-    <h1><i class="fas fa-map-marked-alt" style="color:#0199E4;font-size:1.1rem"></i> <span>SCORP</span> Rastreo</h1>
+    <h1><i class="fas fa-map-marked-alt" style="color:#0199E4;font-size:1.1rem"></i> <span>Tropicales JW</span> Rastreo</h1>
     <div class="header-right">
       <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()" aria-label="Modo oscuro">
         <i class="fas fa-moon"></i>
@@ -226,7 +226,7 @@
       <div class="result-header">
         <div>
           <h3>Número de seguimiento</h3>
-          <div class="tracking-num" id="displayTracking">SCORP-000</div>
+          <div class="tracking-num" id="displayTracking">TROPJW-000</div>
         </div>
         <span class="estado-badge" id="displayEstado">Pendiente</span>
       </div>
@@ -275,7 +275,7 @@
   </div>
 
   <footer class="footer">
-    <p>&copy; 2026 SCORP. Todos los derechos reservados.</p>
+    <p>&copy; 2026 Tropicales JW. Todos los derechos reservados.</p>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -300,7 +300,7 @@
         return;
       }
 
-      input = 'SCORP-' + input;
+      input = 'TROPJW-' + input;
       const pedido = buscarPedido(input);
 
       if (!pedido || !pedido.destino) {

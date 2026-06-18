@@ -133,9 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const mercancia = document.getElementById('mercancia').value.trim();
       const tracking = generarTracking();
 
-      const asunto = encodeURIComponent('Cotización SCORP');
+      const asunto = encodeURIComponent('Cotización Tropicales JW');
       const body = encodeURIComponent(
-        `Hola SCORP, solicito una cotización:\n\nNombre: ${nombre}\nTeléfono: ${telefono}\nServicio: ${servicio || '(sin especificar)'}\nOrigen: La Habana\nDestino: ${destino}\nDirección: ${direccion}\nCiudad: ${ciudad}\nMercancía: ${mercancia}\n\nTracking: ${tracking}`
+        `Hola Tropicales JW, solicito una cotización:\n\nNombre: ${nombre}\nTeléfono: ${telefono}\nServicio: ${servicio || '(sin especificar)'}\nOrigen: La Habana\nDestino: ${destino}\nDirección: ${direccion}\nCiudad: ${ciudad}\nMercancía: ${mercancia}\n\nTracking: ${tracking}`
       );
 
       const mailtoUrl = `mailto:scorpsrloficial@gmail.com?subject=${asunto}&body=${body}`;
