@@ -1,3 +1,15 @@
+// ===== Nav-toggle defensivo para móvil =====
+(function() {
+  function forceNavToggle() {
+    var btn = document.getElementById('navToggle');
+    if (btn && window.innerWidth <= 768) {
+      btn.style.display = 'block';
+    }
+  }
+  forceNavToggle();
+  window.addEventListener('resize', forceNavToggle);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ===== Navegación móvil =====
@@ -99,6 +111,14 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
+      const btn = contactForm.querySelector('.btn');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Procesando...';
+      btn.style.opacity = '0.7';
+
+      setTimeout(function() { btn.disabled = false; btn.style.opacity = ''; }, 5000);
+
       const nombre = document.getElementById('nombre').value.trim();
 
       const telefono = document.getElementById('telefono').value.trim();
@@ -160,14 +180,15 @@ document.addEventListener('DOMContentLoaded', () => {
           localStorage.setItem('scorp_pedidos', JSON.stringify(saved));
         });
 
-      const btn = contactForm.querySelector('.btn');
       btn.textContent = 'Abrir Gmail';
       btn.style.background = '#0B2545';
       btn.style.borderColor = '#0B2545';
 
       setTimeout(() => {
         contactForm.reset();
-        btn.textContent = 'Solicitar Cotización';
+        btn.textContent = origText;
+        btn.disabled = false;
+        btn.style.opacity = '';
         btn.style.background = '';
         btn.style.borderColor = '';
         mostrarToast();
@@ -226,4 +247,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const toast = document.getElementById('toastConfirm');
     if (toast) toast.classList.remove('show');
   };
+
+  // ===== Back to Top =====
+  const backBtn = document.createElement('button');
+  backBtn.className = 'back-to-top';
+  backBtn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+  backBtn.setAttribute('aria-label', 'Volver arriba');
+  document.body.appendChild(backBtn);
+
+  window.addEventListener('scroll', function() {
+    backBtn.classList.toggle('show', window.scrollY > 400);
+  });
+
+  backBtn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 });

@@ -126,9 +126,7 @@
     <div class="login-logo">SCORP <span>Admin</span></div>
     <p class="login-sub">Acceso al panel de administración</p>
 
-    <div class="error" id="errorMsg">
-      <i class="fas fa-exclamation-circle"></i> Usuario o contraseña incorrectos
-    </div>
+    <div class="error" id="errorMsg"></div>
 
     <form id="loginForm">
       <div class="form-group">
@@ -147,19 +145,46 @@
 
   <script src="../js/theme.js"></script>
   <script>
+    if (sessionStorage.getItem('admin_user')) {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+  <script>
     const USERS = ['Hamlet'];
-    const PASSWORD = '12345678';
+    const HASH = 'ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f';
 
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
+    var intentos = 0;
+    var bloqueado = false;
+
+    async function hashPassword(pw) {
+      var enc = new TextEncoder().encode(pw);
+      var buf = await crypto.subtle.digest('SHA-256', enc);
+      var arr = Array.from(new Uint8Array(buf));
+      return arr.map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const username = document.getElementById('username').value.trim();
-      const password = document.getElementById('password').value;
+      if (bloqueado) { return; }
 
-      if (USERS.includes(username) && password === PASSWORD) {
+      var username = document.getElementById('username').value.trim();
+      var password = document.getElementById('password').value;
+      var errEl = document.getElementById('errorMsg');
+
+      var pwHash = await hashPassword(password);
+
+      if (USERS.includes(username) && pwHash === HASH) {
         sessionStorage.setItem('admin_user', username);
         window.location.href = 'dashboard.html';
       } else {
-        document.getElementById('errorMsg').classList.add('show');
+        intentos++;
+        errEl.textContent = 'Usuario o contraseña incorrectos';
+        if (intentos >= 5) {
+          bloqueado = true;
+          errEl.textContent = 'Demasiados intentos. Espera 30 segundos.';
+          setTimeout(function() { intentos = 0; bloqueado = false; errEl.className = 'error'; }, 30000);
+        }
+        errEl.classList.add('show');
       }
     });
   </script>
