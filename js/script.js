@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ===== Formulario de contacto -> Email =====
+  // ===== Formulario de contacto -> Formspree =====
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -121,10 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = 'Procesando...';
       btn.style.opacity = '0.7';
 
-      setTimeout(function() { btn.disabled = false; btn.style.opacity = ''; }, 5000);
-
       const nombre = document.getElementById('nombre').value.trim();
-
       const telefono = document.getElementById('telefono').value.trim();
       const servicio = document.getElementById('servicio').value;
       const destino = document.getElementById('destino').value;
@@ -133,19 +130,36 @@ document.addEventListener('DOMContentLoaded', () => {
       const mercancia = document.getElementById('mercancia').value.trim();
       const tracking = generarTracking();
 
-      const asunto = encodeURIComponent('Cotización Tropicales SCORP');
-      const body = encodeURIComponent(
-        `Hola Tropicales SCORP, solicito una cotización:\n\nNombre: ${nombre}\nTeléfono: ${telefono}\nServicio: ${servicio || '(sin especificar)'}\nOrigen: La Habana\nDestino: ${destino}\nDirección: ${direccion}\nCiudad: ${ciudad}\nMercancía: ${mercancia}\n\nTracking: ${tracking}`
-      );
+      const formData = new FormData();
+      formData.append('_subject', 'Cotización Tropicales SCORP');
+      formData.append('Nombre', nombre);
+      formData.append('Teléfono', telefono);
+      formData.append('Servicio', servicio || '(sin especificar)');
+      formData.append('Origen', 'La Habana');
+      formData.append('Destino', destino);
+      formData.append('Dirección', direccion);
+      formData.append('Ciudad', ciudad);
+      formData.append('Mercancía', mercancia);
+      formData.append('Tracking', tracking);
 
-      const mailtoUrl = `mailto:scorpsrloficial@gmail.com?subject=${asunto}&body=${body}`;
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=scorpsrloficial@gmail.com&su=${asunto}&body=${body}`;
-
-      if (/Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-        document.location.href = mailtoUrl;
-      } else {
-        window.open(gmailUrl, '_blank');
-      }
+      fetch('https://formspree.io/f/xdarnoqp', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          mostrarToast();
+          contactForm.reset();
+        } else {
+          alert('Error al enviar. Intenta de nuevo.');
+        }
+      }).catch(() => {
+        alert('Error de conexión. Intenta de nuevo.');
+      }).finally(() => {
+        btn.disabled = false;
+        btn.textContent = origText;
+        btn.style.opacity = '';
+      });
 
       // Guardar pedido en localStorage
       const pedido = {
@@ -184,19 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
           localStorage.setItem('scorp_pedidos', JSON.stringify(saved));
         });
 
-      btn.textContent = 'Abrir Gmail';
-      btn.style.background = '#0B2545';
-      btn.style.borderColor = '#0B2545';
-
-      setTimeout(() => {
-        contactForm.reset();
-        btn.textContent = origText;
-        btn.disabled = false;
-        btn.style.opacity = '';
-        btn.style.background = '';
-        btn.style.borderColor = '';
-        mostrarToast();
-      }, 4000);
     });
   }
 
