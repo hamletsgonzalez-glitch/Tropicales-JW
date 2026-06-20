@@ -19,18 +19,6 @@
     updateIcon();
   }
 
-  window.toggleDarkMode = function() {
-    var isDark = document.documentElement.classList.contains('dark');
-    if (isDark) {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    } else {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    }
-    updateIcon();
-  };
-
   function updateIcon() {
     var btn = document.getElementById('darkToggle');
     if (!btn) return;
@@ -41,4 +29,19 @@
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   applyTheme();
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('#darkToggle');
+    if (btn) {
+      var isDark = document.documentElement.classList.contains('dark');
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateIcon();
+    }
+  });
 })();

@@ -121,6 +121,14 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = 'Procesando...';
       btn.style.opacity = '0.7';
 
+      // Honeypot anti-spam
+      if (document.getElementById('honeypot') && document.getElementById('honeypot').value.trim() !== '') {
+        btn.disabled = false;
+        btn.textContent = origText;
+        btn.style.opacity = '';
+        return;
+      }
+
       const nombre = document.getElementById('nombre').value.trim();
       const telefono = document.getElementById('telefono').value.trim();
       const servicio = document.getElementById('servicio').value;
@@ -151,10 +159,10 @@ document.addEventListener('DOMContentLoaded', () => {
           mostrarToast();
           contactForm.reset();
         } else {
-          alert('Error al enviar. Intenta de nuevo.');
+          mostrarError('Error al enviar. Intenta de nuevo.');
         }
       }).catch(() => {
-        alert('Error de conexión. Intenta de nuevo.');
+        mostrarError('Error de conexión. Intenta de nuevo.');
       }).finally(() => {
         btn.disabled = false;
         btn.textContent = origText;
@@ -248,10 +256,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const toast = document.getElementById('toastConfirm');
     if (toast) toast.classList.add('show');
   };
-  window.cerrarToast = function() {
-    const toast = document.getElementById('toastConfirm');
-    if (toast) toast.classList.remove('show');
+
+  window.mostrarError = function(msg) {
+    var el = document.getElementById('errorToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'errorToast';
+      el.style.cssText = 'position:fixed;bottom:30px;right:30px;background:#DC2626;color:#fff;padding:14px 22px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.3);z-index:9999;font-family:system-ui,sans-serif;font-size:0.9rem;max-width:360px;animation:fadeInUp 0.3s ease;';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(function() { el.style.display = 'none'; }, 5000);
   };
+
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('#toastClose')) {
+      const toast = document.getElementById('toastConfirm');
+      if (toast) toast.classList.remove('show');
+    }
+  });
+
+  // ===== Rastreo: botón buscar =====
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('#btnBuscar')) {
+      if (typeof rastrear === 'function') rastrear();
+    }
+  });
 
   // ===== Back to Top =====
   const backBtn = document.createElement('button');
