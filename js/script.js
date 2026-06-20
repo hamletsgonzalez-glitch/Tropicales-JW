@@ -131,6 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const nombre = document.getElementById('nombre').value.trim();
       const telefono = document.getElementById('telefono').value.trim();
+      const email = document.getElementById('email').value.trim();
       const servicio = document.getElementById('servicio').value;
       const destino = document.getElementById('destino').value;
       const direccion = document.getElementById('direccion').value.trim();
@@ -142,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.append('_subject', 'Cotización Tropicales SCORP');
       formData.append('Nombre', nombre);
       formData.append('Teléfono', telefono);
+      formData.append('Email', email || '(no especificado)');
       formData.append('Servicio', servicio || '(sin especificar)');
       formData.append('Origen', 'La Habana');
       formData.append('Destino', destino);
@@ -175,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tracking,
         nombre,
         telefono,
+        email: email || '',
         servicio: servicio || '(sin especificar)',
         origen: 'La Habana',
         destino,

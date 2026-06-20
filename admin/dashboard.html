@@ -288,6 +288,10 @@
               <input type="text" id="mTelefono" required>
             </div>
             <div>
+              <label for="mEmail">Correo electrónico</label>
+              <input type="email" id="mEmail">
+            </div>
+            <div>
               <label for="mOrigen">Origen (provincia)</label>
               <select id="mOrigen" required>
                 <option value="">Selecciona</option>
@@ -380,7 +384,7 @@
         return;
       }
 
-      var html = '<div class="orders-wrapper"><table class="orders-table"><thead><tr><th>Tracking</th><th>Fecha</th><th>Nombre</th><th>Teléfono</th><th>Ruta</th><th>Servicio</th><th>Dirección</th><th>Estado</th><th></th></tr></thead><tbody>';
+      var html = '<div class="orders-wrapper"><table class="orders-table"><thead><tr><th>Tracking</th><th>Fecha</th><th>Nombre</th><th>Teléfono</th><th>Email</th><th>Ruta</th><th>Servicio</th><th>Dirección</th><th>Estado</th><th></th></tr></thead><tbody>';
       pedidos.slice().reverse().forEach(function(p) {
         var badge = p.estado === 'Atendido'
           ? '<span class="badge badge-atendido">Atendido</span>'
@@ -393,6 +397,7 @@
           + '<td style="white-space:nowrap;font-size:0.8rem">' + formatFecha(p.fecha) + '</td>'
           + '<td><strong>' + sanitize(p.nombre) + '</strong></td>'
           + '<td>' + sanitize(p.telefono) + '</td>'
+          + '<td style="font-size:0.75rem">' + sanitize(p.email) + '</td>'
           + '<td>' + ruta + '</td>'
           + '<td>' + sanitize(p.servicio) + '</td>'
           + '<td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + sanitize(p.direccion) + ', ' + sanitize(p.ciudad) + '</td>'
@@ -458,6 +463,7 @@
         tracking: tracking,
         nombre: document.getElementById('mNombre').value.trim(),
         telefono: document.getElementById('mTelefono').value.trim(),
+        email: document.getElementById('mEmail').value.trim() || '',
         origen: document.getElementById('mOrigen').value,
         destino: document.getElementById('mDestino').value,
         direccion: document.getElementById('mDireccion').value.trim(),
