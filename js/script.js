@@ -132,6 +132,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const nombre = document.getElementById('nombre').value.trim();
       const telefono = document.getElementById('telefono').value.trim();
       const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email && !emailRegex.test(email)) {
+        mostrarError('Correo electrónico no válido.');
+        btn.disabled = false;
+        btn.textContent = origText;
+        btn.style.opacity = '';
+        return;
+      }
       const servicio = document.getElementById('servicio').value;
       const destino = document.getElementById('destino').value;
       const direccion = document.getElementById('direccion').value.trim();
@@ -143,6 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.append('_subject', 'Cotización Tropicales SCORP');
       formData.append('Nombre', nombre);
       formData.append('Teléfono', telefono);
+      formData.append('_replyto', email);
       formData.append('Email', email || '(no especificado)');
       formData.append('Servicio', servicio || '(sin especificar)');
       formData.append('Origen', 'La Habana');
