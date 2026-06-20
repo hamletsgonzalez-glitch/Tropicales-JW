@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com; img-src 'self' data: https:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://formspree.io https://worldtimeapi.org https://router.project-osrm.org; frame-src 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com; img-src 'self' data: https:; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://formspree.io https://worldtimeapi.org https://router.project-osrm.org; frame-ancestors 'none'; form-action 'self' https://formspree.io">
   <title>Rastrear Pedido | Tropicales SCORP - Transporte de Carga en Cuba</title>
   <meta name="description" content="Rastrea tu pedido de transporte con Tropicales SCORP. Ingresa tu número de seguimiento y conoce el estado de tu carga.">
   <meta name="keywords" content="rastrear pedido Cuba, seguimiento carga, tracking Tropicales SCORP, estado envío Cuba">
@@ -217,7 +217,7 @@
       <h2>Rastrea tu pedido</h2>
       <p>Ingresa los <strong>3 dígitos</strong> de tu seguimiento</p>
       <div class="search-box">
-        <input type="text" id="trackingInput" placeholder="482" maxlength="3" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+        <input type="text" id="trackingInput" placeholder="AB3X9Z" maxlength="6" autocomplete="off">
         <button id="btnBuscar"><i class="fas fa-search"></i> Buscar</button>
       </div>
       <div class="error-msg" id="errorMsg">Ingresa un número de 3 dígitos</div>
@@ -287,8 +287,15 @@
     let markerLayer = null;
     let routeLine = null;
 
+    function sanitize(str) {
+      if (!str) return '';
+      var d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
     function rastrear() {
-      let input = document.getElementById('trackingInput').value.trim();
+      let input = document.getElementById('trackingInput').value.trim().toUpperCase();
       document.getElementById('errorMsg').classList.remove('show');
       document.getElementById('resultCard').classList.remove('show');
       document.getElementById('notFound').classList.remove('show');
@@ -296,7 +303,7 @@
       document.getElementById('loadingRoute').classList.remove('show');
       document.getElementById('tiempoBox').classList.remove('show');
 
-      if (!input || !/^\d{3}$/.test(input)) {
+      if (!input || !/^[A-Z0-9]{6}$/.test(input)) {
         document.getElementById('errorMsg').classList.add('show');
         return;
       }
@@ -317,7 +324,7 @@
 
       document.getElementById('displayTracking').textContent = pedido.tracking;
       document.getElementById('displayEstado').textContent = pedido.estado || 'Pendiente';
-      document.getElementById('displayEstado').className = 'estado-badge estado-' + (pedido.estado || 'Pendiente');
+      document.getElementById('displayEstado').className = 'estado-badge estado-' + sanitize(pedido.estado || 'Pendiente');
       document.getElementById('displayOrigen').textContent = pedido.origen;
       document.getElementById('displayDestino').textContent = pedido.destino;
       document.getElementById('displayCliente').textContent = pedido.nombre || '—';
@@ -353,8 +360,8 @@
         iconSize: [32, 32], iconAnchor: [16, 16]
       });
 
-      L.marker([o.lat, o.lng], { icon }).addTo(markerLayer).bindPopup('<b>Origen:</b> ' + pedido.origen);
-      L.marker([d.lat, d.lng], { icon: iconD }).addTo(markerLayer).bindPopup('<b>Destino:</b> ' + pedido.destino);
+      L.marker([o.lat, o.lng], { icon }).addTo(markerLayer).bindPopup('<b>Origen:</b> ' + sanitize(pedido.origen));
+      L.marker([d.lat, d.lng], { icon: iconD }).addTo(markerLayer).bindPopup('<b>Destino:</b> ' + sanitize(pedido.destino));
 
       const bounds = L.latLngBounds([o.lat, o.lng], [d.lat, d.lng]);
       map.fitBounds(bounds, { padding: [40, 40] });
@@ -385,7 +392,7 @@
     });
 
     document.getElementById('trackingInput').addEventListener('input', function () {
-      this.value = this.value.replace(/\D/g, '').slice(0, 3);
+      this.value = this.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6);
     });
   </script>
 </body>

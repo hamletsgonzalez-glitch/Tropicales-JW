@@ -30,11 +30,15 @@ function distanciaHaversine(lat1, lng1, lat2, lng2) {
 function generarTracking() {
   const pedidos = JSON.parse(localStorage.getItem('scorp_pedidos') || '[]');
   const usados = new Set(pedidos.map(p => p.tracking));
-  let num;
+  let codigo;
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   do {
-    num = Math.floor(Math.random() * 900) + 100;
-  } while (usados.has('SCORP-' + num));
-  return 'SCORP-' + num;
+    codigo = '';
+    for (var i = 0; i < 6; i++) {
+      codigo += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+  } while (usados.has('SCORP-' + codigo));
+  return 'SCORP-' + codigo;
 }
 
 function getCoords(provincia) {
