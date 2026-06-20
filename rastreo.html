@@ -215,12 +215,12 @@
   <div class="container">
     <div class="search-card">
       <h2>Rastrea tu pedido</h2>
-      <p>Ingresa los <strong>3 dígitos</strong> de tu seguimiento</p>
+      <p>Ingresa tu <strong>código de seguimiento</strong></p>
       <div class="search-box">
         <input type="text" id="trackingInput" placeholder="AB3X9Z" maxlength="6" autocomplete="off">
         <button id="btnBuscar"><i class="fas fa-search"></i> Buscar</button>
       </div>
-      <div class="error-msg" id="errorMsg">Ingresa un número de 3 dígitos</div>
+      <div class="error-msg" id="errorMsg">Ingresa un código válido de 6 caracteres</div>
     </div>
 
     <div class="result-card" id="resultCard">
@@ -386,6 +386,8 @@
         })
         .catch(() => { document.getElementById('loadingRoute').classList.remove('show'); });
     }
+
+    document.getElementById('btnBuscar').addEventListener('click', rastrear);
 
     document.getElementById('trackingInput').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') rastrear();
