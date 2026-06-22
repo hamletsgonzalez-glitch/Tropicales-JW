@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const tracking = generarTracking();
 
       const formData = new FormData();
-      formData.append('_subject', 'Cotización Tropicales SCORP');
+      formData.append('_subject', 'Cotización Tropicales JW');
       formData.append('Nombre', nombre);
       formData.append('Teléfono', telefono);
       formData.append('_replyto', email);

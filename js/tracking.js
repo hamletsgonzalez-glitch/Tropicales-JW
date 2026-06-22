@@ -37,8 +37,8 @@ function generarTracking() {
     for (var i = 0; i < 6; i++) {
       codigo += chars.charAt(Math.floor(Math.random() * chars.length));
     }
-  } while (usados.has('SCORP-' + codigo));
-  return 'SCORP-' + codigo;
+  } while (usados.has('JW-' + codigo));
+  return 'JW-' + codigo;
 }
 
 function getCoords(provincia) {
