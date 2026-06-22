@@ -5,16 +5,11 @@
 
   function applyTheme() {
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    if (isMobile()) {
-      document.documentElement.classList.toggle('dark', prefersDark);
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark' || (saved === null && prefersDark)) {
+      document.documentElement.classList.add('dark');
     } else {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      document.documentElement.classList.remove('dark');
     }
     updateIcon();
   }
@@ -34,12 +29,13 @@
     var btn = e.target.closest('#darkToggle');
     if (btn) {
       var isDark = document.documentElement.classList.contains('dark');
-      if (isDark) {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var newDark = !isDark;
+      document.documentElement.classList.toggle('dark', newDark);
+      if (newDark === prefersDark) {
+        localStorage.removeItem('theme');
       } else {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
+        localStorage.setItem('theme', newDark ? 'dark' : 'light');
       }
       updateIcon();
     }

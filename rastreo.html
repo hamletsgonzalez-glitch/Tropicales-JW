@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="Tropicales SCORP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://hamletsgonzalez-glitch.github.io/pagina-transporte-scorp/rastreo.html">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -57,7 +57,7 @@
       flex: 1; padding: 0 16px; border: 2px solid #e0e0e0; border-radius: 12px;
       font-size: 1.15rem; outline: none; transition: 0.25s; text-transform: uppercase;
       text-align: center; letter-spacing: 4px; font-weight: 700; height: 52px;
-      -webkit-appearance: none; appearance: none; background: #fff;
+      -webkit-appearance: none; appearance: none; background: #fff; color: #333;
     }
     .search-box input:focus { border-color: #0199E4; box-shadow: 0 0 0 3px rgba(1,153,228,0.15); }
     .search-box button {
@@ -217,10 +217,10 @@
       <h2>Rastrea tu pedido</h2>
       <p>Ingresa tu <strong>código de seguimiento</strong></p>
       <div class="search-box">
-        <input type="text" id="trackingInput" placeholder="AB3X9Z" maxlength="6" autocomplete="off">
+        <input type="text" id="trackingInput" placeholder="Código (3 o 6 caracteres)" maxlength="6" autocomplete="off">
         <button id="btnBuscar"><i class="fas fa-search"></i> Buscar</button>
       </div>
-      <div class="error-msg" id="errorMsg">Ingresa un código válido de 6 caracteres</div>
+      <div class="error-msg" id="errorMsg">Ingresa 3 dígitos (código antiguo) o 6 caracteres</div>
     </div>
 
     <div class="result-card" id="resultCard">
@@ -279,7 +279,7 @@
     <p>&copy; 2026 Tropicales SCORP. Todos los derechos reservados.</p>
   </footer>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/tracking.js"></script>
   <script>
@@ -303,12 +303,14 @@
       document.getElementById('loadingRoute').classList.remove('show');
       document.getElementById('tiempoBox').classList.remove('show');
 
-      if (!input || !/^[A-Z0-9]{6}$/.test(input)) {
+      if (/^\d{3}$/.test(input)) {
+        input = 'SCORP-' + input;
+      } else if (/^[A-Z0-9]{6}$/.test(input)) {
+        input = 'SCORP-' + input;
+      } else {
         document.getElementById('errorMsg').classList.add('show');
         return;
       }
-
-      input = 'SCORP-' + input;
       const pedido = buscarPedido(input);
 
       if (!pedido || !pedido.destino) {

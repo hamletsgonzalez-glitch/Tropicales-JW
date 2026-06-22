@@ -80,42 +80,77 @@
     }
     .empty i { font-size: 2.5rem; margin-bottom: 10px; display: block; color: #ddd; }
 
-    /* Tabla de pedidos */
-    .orders-table {
-      width: 100%;
-      border-collapse: collapse;
+    /* Tarjetas de pedidos */
+    .pedido-card {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      border: 1px solid #eef2f6;
+      transition: 0.2s;
     }
-    .orders-table th {
-      text-align: left;
-      padding: 10px 12px;
-      font-size: 0.8rem;
+    .pedido-card:hover { border-color: #0199E4; }
+    .pedido-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .pedido-tracking {
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0B2545;
+    }
+    .pedido-fecha {
+      font-size: 0.75rem;
+      color: #999;
+    }
+    .pedido-card-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+      font-size: 0.85rem;
+    }
+    .pedido-field {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .pedido-field .label {
+      font-size: 0.65rem;
       color: #999;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      border-bottom: 2px solid #eee;
+      letter-spacing: 0.4px;
     }
-    .orders-table td {
-      padding: 12px;
-      font-size: 0.9rem;
+    .pedido-field .value {
       color: #333;
-      border-bottom: 1px solid #f0f0f0;
+      font-weight: 500;
     }
-    .orders-table tr:hover td { background: #f9f9f9; }
+    .pedido-card-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .badge {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 20px;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 600;
+      white-space: nowrap;
     }
     .badge-pendiente { background: #fef2f2; color: #dc2626; }
     .badge-atendido { background: #f0fdf4; color: #16a34a; }
     .btn-sm {
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 6px;
       border: none;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
       transition: 0.3s ease;
     }
@@ -187,9 +222,7 @@
       .card { padding: 15px; }
       .tabs { gap: 6px; }
       .tab { padding: 8px 14px; font-size: 0.8rem; }
-      .orders-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -5px; padding: 0 5px; }
-      .orders-table { font-size: 0.75rem; min-width: 600px; }
-      .orders-table th, .orders-table td { padding: 8px 5px; white-space: nowrap; }
+      .pedido-card-body { grid-template-columns: 1fr; gap: 4px 0; }
       .btn-sm { padding: 4px 8px; font-size: 0.75rem; }
     }
 
@@ -203,9 +236,9 @@
       .card h2 { color: #F1F5F9; }
       .empty { color: #CBD5E1; }
       .empty i { color: #2A3A4F; }
-      .orders-table th { color: #CBD5E1; border-bottom-color: #253545; }
-      .orders-table td { color: #F1F5F9; border-bottom-color: #1A2638; }
-      .orders-table tr:hover td { background: #1A2638; }
+      .pedido-card { background: #1A2638; border-color: #253545; }
+      .pedido-tracking { color: #F1F5F9; }
+      .pedido-field .value { color: #F1F5F9; }
       .form-grid label { color: #F1F5F9; }
       .form-grid input, .form-grid select { background: #1A2638; border-color: #2A3A4F; color: #F1F5F9; }
       .form-grid input:focus, .form-grid select:focus { border-color: #5AC8FF; box-shadow: 0 0 0 3px rgba(1,153,228,0.2); }
@@ -221,9 +254,9 @@
     html.dark .card h2 { color: #F1F5F9; }
     html.dark .empty { color: #CBD5E1; }
     html.dark .empty i { color: #2A3A4F; }
-    html.dark .orders-table th { color: #CBD5E1; border-bottom-color: #253545; }
-    html.dark .orders-table td { color: #F1F5F9; border-bottom-color: #1A2638; }
-    html.dark .orders-table tr:hover td { background: #1A2638; }
+    html.dark .pedido-card { background: #1A2638; border-color: #253545; }
+    html.dark .pedido-tracking { color: #F1F5F9; }
+    html.dark .pedido-field .value { color: #F1F5F9; }
     html.dark .form-grid label { color: #F1F5F9; }
     html.dark .form-grid input, html.dark .form-grid select { background: #1A2638; border-color: #2A3A4F; color: #F1F5F9; }
     html.dark .form-grid input:focus, html.dark .form-grid select:focus { border-color: #5AC8FF; box-shadow: 0 0 0 3px rgba(1,153,228,0.2); }
@@ -385,33 +418,35 @@
         return;
       }
 
-      var html = '<div class="orders-wrapper"><table class="orders-table"><thead><tr><th>Tracking</th><th>Fecha</th><th>Nombre</th><th>Teléfono</th><th>Email</th><th>Ruta</th><th>Servicio</th><th>Dirección</th><th>Estado</th><th></th></tr></thead><tbody>';
-      pedidos.slice().reverse().forEach(function(p) {
+      var html = pedidos.slice().reverse().map(function(p) {
         var badge = p.estado === 'Atendido'
           ? '<span class="badge badge-atendido">Atendido</span>'
           : '<span class="badge badge-pendiente">Pendiente</span>';
-        var ruta = p.origen && p.destino
-          ? '<span style="font-size:0.8rem">' + sanitize(p.origen) + ' <i class="fas fa-arrow-right" style="color:#0199E4;font-size:0.6rem"></i> ' + sanitize(p.destino) + '</span>'
-          : '<span style="color:#ccc">\u2014</span>';
-        html += '<tr>'
-          + '<td style="white-space:nowrap;font-weight:600;font-size:0.8rem;font-family:monospace">' + sanitize(p.tracking) + '</td>'
-          + '<td style="white-space:nowrap;font-size:0.8rem">' + formatFecha(p.fecha) + '</td>'
-          + '<td><strong>' + sanitize(p.nombre) + '</strong></td>'
-          + '<td>' + sanitize(p.telefono) + '</td>'
-          + '<td style="font-size:0.75rem">' + sanitize(p.email) + '</td>'
-          + '<td>' + ruta + '</td>'
-          + '<td>' + sanitize(p.servicio) + '</td>'
-          + '<td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + sanitize(p.direccion) + ', ' + sanitize(p.ciudad) + '</td>'
-          + '<td>' + badge + '</td>'
-          + '<td style="white-space:nowrap">'
+        var ruta = sanitize(p.origen) + ' <i class="fas fa-arrow-right" style="color:#0199E4;font-size:0.6rem"></i> ' + sanitize(p.destino);
+        var acciones = '<div class="pedido-card-actions">'
+          + badge + ' '
           + (p.estado !== 'Atendido'
               ? '<button class="btn-sm btn-atender" data-id="' + p.id + '"><i class="fas fa-check"></i> Atender</button> '
               : '')
           + '<button class="btn-sm btn-eliminar" data-id="' + p.id + '"><i class="fas fa-trash"></i></button>'
-          + '</td>'
-        + '</tr>';
-      });
-      html += '</tbody></table></div>';
+          + '</div>';
+        return '<div class="pedido-card">'
+          + '<div class="pedido-card-top">'
+          + '<span class="pedido-tracking">' + sanitize(p.tracking) + '</span>'
+          + '<span class="pedido-fecha">' + formatFecha(p.fecha) + '</span>'
+          + '</div>'
+          + '<div class="pedido-card-body">'
+          + '<div class="pedido-field"><span class="label">Cliente</span><span class="value">' + sanitize(p.nombre) + '</span></div>'
+          + '<div class="pedido-field"><span class="label">Teléfono</span><span class="value">' + sanitize(p.telefono) + '</span></div>'
+          + '<div class="pedido-field"><span class="label">Email</span><span class="value">' + sanitize(p.email || '—') + '</span></div>'
+          + '<div class="pedido-field"><span class="label">Ruta</span><span class="value">' + ruta + '</span></div>'
+          + '<div class="pedido-field"><span class="label">Servicio</span><span class="value">' + sanitize(p.servicio) + '</span></div>'
+          + '<div class="pedido-field"><span class="label">Mercancía</span><span class="value">' + sanitize(p.mercancia || '—') + '</span></div>'
+          + '<div class="pedido-field"><span class="label">Dirección</span><span class="value">' + sanitize(p.direccion) + ', ' + sanitize(p.ciudad) + '</span></div>'
+          + '</div>'
+          + acciones
+          + '</div>';
+      }).join('');
       container.innerHTML = html;
     }
 
