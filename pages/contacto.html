@@ -164,6 +164,21 @@
             <input type="text" id="mercancia" name="mercancia" placeholder="Describe brevemente la carga">
           </div>
 
+          <div class="form-group">
+            <label>Enviar por</label>
+            <div class="channel-selector">
+              <button type="button" class="channel-option active" data-channel="email" title="Correo electrónico">
+                <i class="fas fa-envelope"></i> Email
+              </button>
+              <button type="button" class="channel-option" data-channel="whatsapp" title="Enviar por WhatsApp">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </button>
+              <button type="button" class="channel-option channel-sms" data-channel="sms" title="Enviar por SMS">
+                <i class="fas fa-comment-dots"></i> SMS
+              </button>
+            </div>
+          </div>
+
           <button type="submit" class="btn btn-primary" style="width: 100%; text-align: center; cursor: pointer;">Solicitar Cotización</button>
         </form>
       </div>
@@ -190,7 +205,7 @@
         <div class="footer-contact">
           <h4>Contacto</h4>
           <p><i class="fas fa-phone"></i> <a href="tel:+5353216445">+53 53216445</a></p>
-          <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/5353216445" target="_blank">+53 53216445</a></p>
+          <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/5353216445" target="_blank" rel="noopener noreferrer">+53 53216445</a></p>
 
           <p><i class="fas fa-map-marker-alt"></i> La Habana, Cuba</p>
         </div>

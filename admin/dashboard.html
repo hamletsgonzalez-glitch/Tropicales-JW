@@ -29,9 +29,9 @@
       gap: 10px;
     }
     .admin-header h1 { font-size: 1.3rem; font-weight: 600; }
-    .admin-header h1 i { color: #0199E4; margin-right: 10px; }
+    .admin-header h1 i { color: #0FAF4B; margin-right: 10px; }
     .admin-user { display: flex; align-items: center; gap: 15px; font-size: 0.9rem; }
-    .admin-user i { font-size: 1.3rem; color: #07D781; }
+    .admin-user i { font-size: 1.3rem; color: #0FAF4B; }
     .btn-logout {
       background: none;
       border: 1px solid rgba(255,255,255,0.3);
@@ -72,7 +72,7 @@
       margin-bottom: 20px;
     }
     .card h2 { color: #0B2545; font-size: 1.2rem; margin-bottom: 15px; }
-    .card h2 i { color: #07D781; margin-right: 8px; }
+    .card h2 i { color: #0FAF4B; margin-right: 8px; }
     .empty {
       text-align: center;
       color: #aaa;
@@ -89,7 +89,7 @@
       border: 1px solid #eef2f6;
       transition: 0.2s;
     }
-    .pedido-card:hover { border-color: #0199E4; }
+    .pedido-card:hover { border-color: #0FAF4B; }
     .pedido-card-top {
       display: flex;
       justify-content: space-between;
@@ -189,11 +189,11 @@
       outline: none;
     }
     .form-grid input:focus, .form-grid select:focus {
-      border-color: #0199E4;
+      border-color: #0FAF4B;
       box-shadow: 0 0 0 3px rgba(1,153,228,0.15);
     }
     .btn-primary {
-      background: #0199E4;
+      background: #0FAF4B;
       color: #fff;
       border: none;
       padding: 12px 24px;
@@ -241,7 +241,7 @@
       .pedido-field .value { color: #F1F5F9; }
       .form-grid label { color: #F1F5F9; }
       .form-grid input, .form-grid select { background: #1A2638; border-color: #2A3A4F; color: #F1F5F9; }
-      .form-grid input:focus, .form-grid select:focus { border-color: #5AC8FF; box-shadow: 0 0 0 3px rgba(1,153,228,0.2); }
+      .form-grid input:focus, .form-grid select:focus { border-color: #0FAF4B; box-shadow: 0 0 0 3px rgba(1,153,228,0.2); }
       .contador { color: #CBD5E1; }
     }
 
@@ -259,7 +259,7 @@
     html.dark .pedido-field .value { color: #F1F5F9; }
     html.dark .form-grid label { color: #F1F5F9; }
     html.dark .form-grid input, html.dark .form-grid select { background: #1A2638; border-color: #2A3A4F; color: #F1F5F9; }
-    html.dark .form-grid input:focus, html.dark .form-grid select:focus { border-color: #5AC8FF; box-shadow: 0 0 0 3px rgba(1,153,228,0.2); }
+    html.dark .form-grid input:focus, html.dark .form-grid select:focus { border-color: #0FAF4B; box-shadow: 0 0 0 3px rgba(1,153,228,0.2); }
     html.dark .contador { color: #CBD5E1; }
   </style>
 </head>
@@ -422,7 +422,7 @@
         var badge = p.estado === 'Atendido'
           ? '<span class="badge badge-atendido">Atendido</span>'
           : '<span class="badge badge-pendiente">Pendiente</span>';
-        var ruta = sanitize(p.origen) + ' <i class="fas fa-arrow-right" style="color:#0199E4;font-size:0.6rem"></i> ' + sanitize(p.destino);
+        var ruta = sanitize(p.origen) + ' <i class="fas fa-arrow-right" style="color:#0FAF4B;font-size:0.6rem"></i> ' + sanitize(p.destino);
         var acciones = '<div class="pedido-card-actions">'
           + badge + ' '
           + (p.estado !== 'Atendido'

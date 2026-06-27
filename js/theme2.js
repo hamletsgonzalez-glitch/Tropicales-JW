@@ -1,0 +1,31 @@
+(function() {
+  function applyTheme() {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    updateIcon();
+  }
+
+  function updateIcon() {
+    var btn = document.getElementById('darkToggle');
+    if (!btn) return;
+    var isDark = document.documentElement.classList.contains('dark');
+    btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    btn.setAttribute('aria-label', isDark ? 'Modo claro' : 'Modo oscuro');
+  }
+
+  applyTheme();
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('#darkToggle');
+    if (btn) {
+      var isDark = document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      updateIcon();
+    }
+  });
+})();

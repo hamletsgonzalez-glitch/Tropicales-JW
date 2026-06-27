@@ -109,7 +109,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ===== Formulario de contacto -> Formspree =====
+  // ===== Selector de canal (Email / WhatsApp / SMS) =====
+  document.addEventListener('click', function(e) {
+    var opt = e.target.closest('.channel-option');
+    if (opt) {
+      document.querySelectorAll('.channel-option').forEach(function(o) { o.classList.remove('active'); });
+      opt.classList.add('active');
+    }
+  });
+
+  var smsBtn = document.querySelector('.channel-sms');
+  if (smsBtn) {
+    var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || ('ontouchstart' in window && window.innerWidth < 1024);
+    if (isMobile) smsBtn.classList.add('is-mobile');
+  }
+
+  // ===== Formulario de contacto =====
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -121,7 +136,6 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = 'Procesando...';
       btn.style.opacity = '0.7';
 
-      // Honeypot anti-spam
       if (document.getElementById('honeypot') && document.getElementById('honeypot').value.trim() !== '') {
         btn.disabled = false;
         btn.textContent = origText;
@@ -135,9 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (email && !emailRegex.test(email)) {
         mostrarError('Correo electrónico no válido.');
-        btn.disabled = false;
-        btn.textContent = origText;
-        btn.style.opacity = '';
+        btn.disabled = false; btn.textContent = origText; btn.style.opacity = '';
         return;
       }
       const servicio = document.getElementById('servicio').value;
@@ -147,77 +159,95 @@ document.addEventListener('DOMContentLoaded', () => {
       const mercancia = document.getElementById('mercancia').value.trim();
       const tracking = generarTracking();
 
+      document.getElementById('tracking').value = tracking;
+
+      var pedido = {
+        id: Date.now(), tracking, nombre, telefono, email: email || '',
+        servicio: servicio || '(sin especificar)', origen: 'La Habana',
+        destino, direccion, ciudad, mercancia,
+        fecha: 'Cargando...', estado: 'Pendiente'
+      };
+      var pedidos = JSON.parse(localStorage.getItem('scorp_pedidos') || '[]');
+      pedidos.push(pedido);
+      localStorage.setItem('scorp_pedidos', JSON.stringify(pedidos));
+
+      fetch('https://worldtimeapi.org/api/timezone/America/Havana')
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          pedido.fecha = d.datetime;
+          var saved = JSON.parse(localStorage.getItem('scorp_pedidos') || '[]');
+          var idx = saved.findIndex(function(p) { return p.id === pedido.id; });
+          if (idx !== -1) saved[idx].fecha = d.datetime;
+          localStorage.setItem('scorp_pedidos', JSON.stringify(saved));
+        })
+        .catch(function() {
+          pedido.fecha = new Date().toLocaleString('es-CU', { timeZone: 'America/Havana' }) + ' (local)';
+          var saved = JSON.parse(localStorage.getItem('scorp_pedidos') || '[]');
+          var idx = saved.findIndex(function(p) { return p.id === pedido.id; });
+          if (idx !== -1) saved[idx].fecha = pedido.fecha;
+          localStorage.setItem('scorp_pedidos', JSON.stringify(saved));
+        });
+
+      var channelEl = document.querySelector('.channel-option.active');
+      var channel = channelEl ? channelEl.dataset.channel : 'email';
+
+      if (channel === 'whatsapp' || channel === 'sms') {
+        var msg = 'Hola, soy ' + nombre + '.';
+        msg += '\n*Servicio:* ' + (servicio || '(sin especificar)');
+        msg += '\n*Origen:* La Habana';
+        msg += '\n*Destino:* ' + destino;
+        if (direccion) msg += '\n*Direccion:* ' + direccion;
+        if (ciudad) msg += '\n*Ciudad:* ' + ciudad;
+        if (mercancia) msg += '\n*Mercancia:* ' + mercancia;
+        if (telefono) msg += '\n*Telefono:* ' + telefono;
+        if (email) msg += '\n*Email:* ' + email;
+        msg += '\n*Tracking:* ' + tracking;
+
+        btn.disabled = false;
+        btn.textContent = origText;
+        btn.style.opacity = '';
+
+        if (channel === 'whatsapp') {
+          window.open('https://wa.me/5353216445?text=' + encodeURIComponent(msg), '_blank');
+        } else {
+          window.open('sms:+5353216445?body=' + encodeURIComponent(msg), '_blank');
+        }
+        mostrarToast();
+        return;
+      }
+
       const formData = new FormData();
-      formData.append('_subject', 'Cotización Tropicales JW');
+      formData.append('_subject', 'Cotizacion Tropicales JW');
       formData.append('Nombre', nombre);
-      formData.append('Teléfono', telefono);
+      formData.append('Telefono', telefono);
       formData.append('_replyto', email);
       formData.append('Email', email || '(no especificado)');
       formData.append('Servicio', servicio || '(sin especificar)');
       formData.append('Origen', 'La Habana');
       formData.append('Destino', destino);
-      formData.append('Dirección', direccion);
+      formData.append('Direccion', direccion);
       formData.append('Ciudad', ciudad);
-      formData.append('Mercancía', mercancia);
+      formData.append('Mercancia', mercancia);
       formData.append('Tracking', tracking);
 
       fetch('https://formspree.io/f/xdarnoqp', {
         method: 'POST',
         body: formData,
         headers: { 'Accept': 'application/json' }
-      }).then(response => {
+      }).then(function(response) {
         if (response.ok) {
           mostrarToast();
           contactForm.reset();
         } else {
           mostrarError('Error al enviar. Intenta de nuevo.');
         }
-      }).catch(() => {
-        mostrarError('Error de conexión. Intenta de nuevo.');
-      }).finally(() => {
+      }).catch(function() {
+        mostrarError('Error de conexion. Intenta de nuevo.');
+      }).finally(function() {
         btn.disabled = false;
         btn.textContent = origText;
         btn.style.opacity = '';
       });
-
-      // Guardar pedido en localStorage
-      const pedido = {
-        id: Date.now(),
-        tracking,
-        nombre,
-        telefono,
-        email: email || '',
-        servicio: servicio || '(sin especificar)',
-        origen: 'La Habana',
-        destino,
-        direccion,
-        ciudad,
-        mercancia,
-        fecha: 'Cargando...',
-        estado: 'Pendiente'
-      };
-      document.getElementById('tracking').value = tracking;
-      const pedidos = JSON.parse(localStorage.getItem('scorp_pedidos') || '[]');
-      pedidos.push(pedido);
-      localStorage.setItem('scorp_pedidos', JSON.stringify(pedidos));
-
-      fetch('https://worldtimeapi.org/api/timezone/America/Havana')
-        .then(r => r.json())
-        .then(d => {
-          pedido.fecha = d.datetime;
-          const saved = JSON.parse(localStorage.getItem('scorp_pedidos') || '[]');
-          const idx = saved.findIndex(p => p.id === pedido.id);
-          if (idx !== -1) saved[idx].fecha = d.datetime;
-          localStorage.setItem('scorp_pedidos', JSON.stringify(saved));
-        })
-        .catch(() => {
-          pedido.fecha = new Date().toLocaleString('es-CU', { timeZone: 'America/Havana' }) + ' (local)';
-          const saved = JSON.parse(localStorage.getItem('scorp_pedidos') || '[]');
-          const idx = saved.findIndex(p => p.id === pedido.id);
-          if (idx !== -1) saved[idx].fecha = pedido.fecha;
-          localStorage.setItem('scorp_pedidos', JSON.stringify(saved));
-        });
-
     });
   }
 

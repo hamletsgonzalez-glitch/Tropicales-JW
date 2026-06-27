@@ -1,15 +1,10 @@
 (function() {
-  function isMobile() {
-    return /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && window.innerWidth < 1024);
-  }
-
   function applyTheme() {
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     var saved = localStorage.getItem('theme');
-    if (saved === 'dark' || (saved === null && prefersDark)) {
-      document.documentElement.classList.add('dark');
-    } else {
+    if (saved === 'light') {
       document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
     }
     updateIcon();
   }
@@ -22,21 +17,14 @@
     btn.setAttribute('aria-label', isDark ? 'Modo claro' : 'Modo oscuro');
   }
 
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   applyTheme();
 
   document.addEventListener('click', function(e) {
     var btn = e.target.closest('#darkToggle');
     if (btn) {
       var isDark = document.documentElement.classList.contains('dark');
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var newDark = !isDark;
-      document.documentElement.classList.toggle('dark', newDark);
-      if (newDark === prefersDark) {
-        localStorage.removeItem('theme');
-      } else {
-        localStorage.setItem('theme', newDark ? 'dark' : 'light');
-      }
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
       updateIcon();
     }
   });
