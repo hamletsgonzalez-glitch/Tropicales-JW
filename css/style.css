@@ -48,9 +48,12 @@ body {
   color: var(--text);
   line-height: 1.7;
   background: var(--gradient-bg);
-  background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
   min-height: 100vh;
+  min-height: 100dvh;
+}
+@media (hover: hover) and (pointer: fine) {
+  body { background-attachment: fixed; }
 }
 
 body::before {
@@ -1883,5 +1886,110 @@ html:not(.dark) .service-card.featured::before {
    ============================================================ */
 @media (hover: none) and (pointer: coarse) {
   .tilt-card { transform: none !important; }
+  .parallax-img { transform: none !important; }
+
+  .hero-blob { display: none !important; }
+  #grain-overlay { display: none !important; }
+
+  .service-card:hover,
+  .fleet-card:hover,
+  .stat:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: var(--glass-border) !important;
+  }
+  .service-card:hover::after,
+  .fleet-card:hover::before {
+    opacity: 0 !important;
+  }
+  .service-card:hover i {
+    transform: none !important;
+    animation: none !important;
+  }
+  .nav a:hover {
+    color: var(--text-muted) !important;
+  }
+  .nav a:hover::after {
+    width: 0 !important;
+  }
+  .btn:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .btn-primary:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .btn-secondary:hover {
+    transform: none !important;
+    border-color: rgba(255,255,255,0.15) !important;
+    color: var(--text) !important;
+  }
+  .social-icons a:hover {
+    transform: none !important;
+    background: rgba(255,255,255,0.04) !important;
+    color: var(--text-muted) !important;
+    border-color: rgba(255,255,255,0.06) !important;
+    box-shadow: none !important;
+  }
+  .whatsapp-float:hover {
+    transform: none !important;
+    box-shadow: 0 4px 24px rgba(15,175,75,0.25) !important;
+  }
+  .back-to-top:hover {
+    transform: none !important;
+    box-shadow: var(--shadow) !important;
+    border-color: rgba(255,255,255,0.08) !important;
+    color: var(--text-muted) !important;
+  }
+  .dark-toggle:hover {
+    border-color: rgba(255,255,255,0.1) !important;
+    color: var(--text-muted) !important;
+    box-shadow: none !important;
+    background: rgba(255,255,255,0.04) !important;
+  }
+  .contact-info-item:hover {
+    transform: none !important;
+    border-color: var(--glass-border) !important;
+  }
+  .channel-option:hover {
+    border-color: rgba(255,255,255,0.08) !important;
+    color: var(--text-muted) !important;
+    background: rgba(255,255,255,0.03) !important;
+  }
+  .custom-select-trigger:hover {
+    border-color: rgba(255,255,255,0.08) !important;
+  }
+  .custom-select-option:hover {
+    padding-left: 18px !important;
+    border-left-color: transparent !important;
+  }
+  .footer-links a:hover {
+    color: var(--text-dim) !important;
+    padding-left: 0 !important;
+  }
+  .toast-close:hover {
+    color: var(--text-dim) !important;
+  }
+  .about-image:hover img {
+    transform: none !important;
+  }
+  .service-detail-image:hover img {
+    transform: none !important;
+  }
+  .fleet-card:hover img {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  #grain-overlay { display: none !important; }
+  .hero-blob { display: none !important; }
   .parallax-img { transform: none !important; }
 }

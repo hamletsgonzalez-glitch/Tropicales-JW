@@ -345,6 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // UPGRADE 1: Noise / Grain Texture (canvas-based)
   // ================================================================
   (function() {
+    if ('ontouchstart' in window) return;
     var overlay = document.getElementById('grain-overlay');
     if (!overlay) {
       overlay = document.createElement('div');
@@ -403,6 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // UPGRADE 3: Hero Animated Gradient Mesh (Blobs)
   // ================================================================
   (function() {
+    if ('ontouchstart' in window) return;
     var hero = document.querySelector('.hero');
     if (!hero) return;
     if (hero.querySelector('.hero-blob')) return;
@@ -504,6 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     var parImgs = document.querySelectorAll('.parallax-img');
     if (parImgs.length > 0) {
+      var ticking = false;
       function updateParallax() {
         parImgs.forEach(function(img) {
           var rect = img.closest('.parallax-wrap').getBoundingClientRect();
@@ -512,9 +515,16 @@ document.addEventListener('DOMContentLoaded', () => {
           var offset = (center - viewCenter) * 0.06;
           img.style.transform = 'translateY(' + (-offset) + 'px) scale(1.08)';
         });
+        ticking = false;
       }
-      window.addEventListener('scroll', updateParallax);
-      window.addEventListener('resize', updateParallax);
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }
+      window.addEventListener('scroll', onScroll);
+      window.addEventListener('resize', onScroll);
       updateParallax();
     }
 
