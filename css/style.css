@@ -1724,8 +1724,6 @@ html:not(.dark) .service-card.featured::before {
 }
 
 @media (max-width: 400px) {
-
-@media (max-width: 400px) {
   .hero-content h1 { font-size: 1.8rem; }
   .section-title { font-size: 1.6rem; }
   .page-hero h1 { font-size: 1.6rem; }
@@ -1735,4 +1733,155 @@ html:not(.dark) .service-card.featured::before {
   .footer-grid { gap: 28px; }
   .hero-content p { font-size: 0.9rem; }
   .cta h2 { font-size: 1.4rem; }
+}
+
+/* ============================================================
+   UPGRADE: Grain / Noise Texture
+   ============================================================ */
+#grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+}
+#grain-overlay canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ============================================================
+   UPGRADE: Scroll Progress Bar
+   ============================================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--gradient-1);
+  z-index: 1001;
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 12px rgba(15, 175, 75, 0.3);
+}
+
+/* ============================================================
+   UPGRADE: Hero Animated Gradient Mesh (Blobs)
+   ============================================================ */
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+}
+.hero-blob--1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(15, 175, 75, 0.25), transparent 70%);
+  top: -10%; left: -5%;
+  animation: blob-float-1 18s ease-in-out infinite;
+}
+.hero-blob--2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.2), transparent 70%);
+  bottom: -5%; right: -5%;
+  animation: blob-float-2 22s ease-in-out infinite;
+}
+.hero-blob--3 {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.15), transparent 70%);
+  top: 40%; left: 50%;
+  animation: blob-float-3 20s ease-in-out infinite;
+}
+
+@keyframes blob-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(80px, -60px) scale(1.1); }
+  50% { transform: translate(40px, 80px) scale(0.95); }
+  75% { transform: translate(-60px, 40px) scale(1.05); }
+}
+@keyframes blob-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-70px, 50px) scale(1.08); }
+  50% { transform: translate(60px, -40px) scale(0.92); }
+  75% { transform: translate(30px, 70px) scale(1.06); }
+}
+@keyframes blob-float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, 30px) scale(1.12); }
+  66% { transform: translate(-40px, -50px) scale(0.9); }
+}
+
+/* ============================================================
+   UPGRADE: Tilt 3D Cards
+   ============================================================ */
+.tilt-container {
+  perspective: 1000px;
+}
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.3s ease;
+}
+.tilt-card--glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08) 0%,
+    transparent 50%,
+    rgba(255,255,255,0.02) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.tilt-card:hover .tilt-card--glare { opacity: 1; }
+
+/* ============================================================
+   UPGRADE: Magnetic Buttons
+   ============================================================ */
+.btn {
+  will-change: transform;
+}
+
+/* ============================================================
+   UPGRADE: Navigation Animated Indicator
+   ============================================================ */
+.nav {
+  position: relative;
+}
+.nav-indicator {
+  position: absolute;
+  bottom: -2px;
+  height: 2px;
+  background: var(--gradient-1);
+  border-radius: 2px;
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: left, width;
+  pointer-events: none;
+}
+
+/* ============================================================
+   UPGRADE: Parallax Images
+   ============================================================ */
+.parallax-wrap {
+  overflow: hidden;
+}
+.parallax-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ============================================================
+   UPGRADE: Touch Device Adjustments
+   ============================================================ */
+@media (hover: none) and (pointer: coarse) {
+  .tilt-card { transform: none !important; }
+  .parallax-img { transform: none !important; }
 }

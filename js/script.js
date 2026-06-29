@@ -340,4 +340,222 @@ document.addEventListener('DOMContentLoaded', () => {
   backBtn.addEventListener('click', function() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+
+  // ================================================================
+  // UPGRADE 1: Noise / Grain Texture (canvas-based)
+  // ================================================================
+  (function() {
+    var overlay = document.getElementById('grain-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'grain-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(overlay);
+    }
+    var canvas = document.createElement('canvas');
+    overlay.appendChild(canvas);
+    function resize() {
+      canvas.width = window.innerWidth * 0.5;
+      canvas.height = window.innerHeight * 0.5;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    var ctx = canvas.getContext('2d');
+    function drawNoise() {
+      var w = canvas.width, h = canvas.height;
+      var imageData = ctx.createImageData(w, h);
+      var data = imageData.data;
+      for (var i = 0; i < data.length; i += 4) {
+        var val = Math.random() * 255;
+        data[i] = val;
+        data[i+1] = val;
+        data[i+2] = val;
+        data[i+3] = 255;
+      }
+      ctx.putImageData(imageData, 0, 0);
+    }
+    drawNoise();
+    setInterval(drawNoise, 300);
+  })();
+
+  // ================================================================
+  // UPGRADE 2: Scroll Progress Bar
+  // ================================================================
+  (function() {
+    var bar = document.getElementById('scroll-progress');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'scroll-progress';
+      document.body.appendChild(bar);
+    }
+    function update() {
+      var scrollTop = window.scrollY;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  // ================================================================
+  // UPGRADE 3: Hero Animated Gradient Mesh (Blobs)
+  // ================================================================
+  (function() {
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    if (hero.querySelector('.hero-blob')) return;
+    var blobs = [
+      document.createElement('div'),
+      document.createElement('div'),
+      document.createElement('div')
+    ];
+    blobs[0].className = 'hero-blob hero-blob--1';
+    blobs[1].className = 'hero-blob hero-blob--2';
+    blobs[2].className = 'hero-blob hero-blob--3';
+    blobs.forEach(function(b) { hero.appendChild(b); });
+  })();
+
+  // ================================================================
+  // UPGRADE 4: Tilt 3D Cards
+  // ================================================================
+  (function() {
+    var cards = document.querySelectorAll('.service-card, .fleet-card');
+    cards.forEach(function(card) {
+      card.classList.add('tilt-card');
+      var glare = document.createElement('div');
+      glare.className = 'tilt-card--glare';
+      card.appendChild(glare);
+      var container = card.closest('.services-grid, .fleet-grid');
+      var isTouch = 'ontouchstart' in window;
+      if (isTouch) return;
+      card.addEventListener('mouseenter', function() {
+        card.style.transition = 'none';
+      });
+      card.addEventListener('mousemove', function(e) {
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var centerX = rect.width / 2;
+        var centerY = rect.height / 2;
+        var rotateX = ((y - centerY) / centerY) * -8;
+        var rotateY = ((x - centerX) / centerX) * 8;
+        card.style.transform = 'perspective(1000px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) scale3d(1.02,1.02,1.02)';
+        var glarePctX = (x / rect.width) * 100;
+        var glarePctY = (y / rect.height) * 100;
+        glare.style.background = 'radial-gradient(circle at ' + glarePctX + '% ' + glarePctY + '%, rgba(255,255,255,0.08) 0%, transparent 60%)';
+      });
+      card.addEventListener('mouseleave', function() {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+        card.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+        glare.style.background = '';
+      });
+    });
+  })();
+
+  // ================================================================
+  // UPGRADE 5: Magnetic Buttons
+  // ================================================================
+  (function() {
+    var btns = document.querySelectorAll('.btn');
+    var isTouch = 'ontouchstart' in window;
+    if (isTouch) return;
+    btns.forEach(function(btn) {
+      btn.addEventListener('mousemove', function(e) {
+        var rect = btn.getBoundingClientRect();
+        var x = e.clientX - rect.left - rect.width / 2;
+        var y = e.clientY - rect.top - rect.height / 2;
+        var dist = Math.sqrt(x * x + y * y);
+        var maxDist = 100;
+        var strength = Math.max(0, 1 - dist / maxDist);
+        var moveX = x * 0.15 * strength;
+        var moveY = y * 0.15 * strength;
+        btn.style.transform = 'translate(' + moveX + 'px, ' + moveY + 'px)';
+      });
+      btn.addEventListener('mouseleave', function() {
+        btn.style.transform = '';
+      });
+    });
+  })();
+
+  // ================================================================
+  // UPGRADE 6: Scroll Reveals with Parallax
+  // ================================================================
+  (function() {
+    function initParallax() {
+      document.querySelectorAll('.about-image img, .service-detail-image img').forEach(function(img) {
+        var wrap = img.parentElement;
+        if (!wrap.classList.contains('parallax-wrap')) {
+          var radius = window.getComputedStyle(img).borderRadius;
+          var wrapper = document.createElement('div');
+          wrapper.className = 'parallax-wrap';
+          wrapper.style.overflow = 'hidden';
+          if (radius && radius !== '0px') {
+            wrapper.style.borderRadius = radius;
+          }
+          img.parentNode.insertBefore(wrapper, img);
+          wrapper.appendChild(img);
+          img.classList.add('parallax-img');
+        }
+      });
+    }
+    initParallax();
+
+    var parImgs = document.querySelectorAll('.parallax-img');
+    if (parImgs.length > 0) {
+      function updateParallax() {
+        parImgs.forEach(function(img) {
+          var rect = img.closest('.parallax-wrap').getBoundingClientRect();
+          var center = rect.top + rect.height / 2;
+          var viewCenter = window.innerHeight / 2;
+          var offset = (center - viewCenter) * 0.06;
+          img.style.transform = 'translateY(' + (-offset) + 'px) scale(1.08)';
+        });
+      }
+      window.addEventListener('scroll', updateParallax);
+      window.addEventListener('resize', updateParallax);
+      updateParallax();
+    }
+
+    // Enhanced scroll reveals with stagger
+    var revealEls = document.querySelectorAll('.animate, .animate-left, .animate-right, .animate-scale');
+    if (revealEls.length > 0) {
+      var revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function(el) { revealObserver.observe(el); });
+    }
+  })();
+
+  // ================================================================
+  // UPGRADE 7: Navigation Animated Indicator
+  // ================================================================
+  (function() {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var list = nav.querySelector('ul');
+    if (!list) return;
+    var indicator = document.createElement('div');
+    indicator.className = 'nav-indicator';
+    nav.appendChild(indicator);
+    function moveIndicator() {
+      var active = list.querySelector('a.active');
+      if (!active) { indicator.style.width = '0'; return; }
+      var listRect = list.getBoundingClientRect();
+      var linkRect = active.getBoundingClientRect();
+      indicator.style.left = (linkRect.left - listRect.left) + 'px';
+      indicator.style.width = linkRect.width + 'px';
+    }
+    moveIndicator();
+    window.addEventListener('resize', moveIndicator);
+    var observer = new MutationObserver(moveIndicator);
+    observer.observe(list, { attributes: true, subtree: true, attributeFilter: ['class'] });
+  })();
+
 });
